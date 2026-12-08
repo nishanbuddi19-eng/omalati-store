@@ -1,173 +1,573 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMALATI | Premium Streetwear</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;color:#111;font-family:Arial,sans-serif}
-header{background:#080808;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+:root {
+  --bg:#F5EEDC;
+  --surface:#FFFDF7;
+  --text:#173D32;
+  --muted:#77766D;
+  --primary:#173D32;
+  --accent:#E87532;
+  --header:#173D32;
+  --border:#DED8C9;
+}
+
+[data-theme="black"] {
+  --bg:#111111;
+  --surface:#202020;
+  --text:#FFFFFF;
+  --muted:#AAAAAA;
+  --primary:#111111;
+  --accent:#D5D5D5;
+  --header:#080808;
+  --border:#383838;
+}
+
+[data-theme="beige"] {
+  --bg:#EDE1CE;
+  --surface:#F9F3E9;
+  --text:#493728;
+  --muted:#817466;
+  --primary:#493728;
+  --accent:#A66B42;
+  --header:#493728;
+  --border:#D7C6B0;
+}
+
+[data-theme="burgundy"] {
+  --bg:#F7EBDD;
+  --surface:#FFF9F2;
+  --text:#511D2A;
+  --muted:#88716F;
+  --primary:#511D2A;
+  --accent:#D18A65;
+  --header:#511D2A;
+  --border:#E4D1C6;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:background .3s,color .3s;
+}
+
+header {
+  background:var(--header);
+  color:white;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
 .logo {
-  font-size: 44px;
-  letter-spacing: 12px;
-  font-weight: 900;
-  color: #ffffff;
-  text-transform: uppercase;
-  font-family: Arial, sans-serif;
-  text-shadow: 0 0 20px rgba(255,255,255,0.25);
-  transition: 0.3s ease;
+  font-size:44px;
+  letter-spacing:12px;
+  font-weight:900;
+  color:#ffffff;
+  text-transform:uppercase;
+  font-family:Arial,sans-serif;
+  text-shadow:0 0 20px rgba(255,255,255,.25);
+  transition:.3s ease;
 }
-.logo:hover {
-  letter-spacing: 15px;
+
+.logo:hover { letter-spacing:15px; }
+
+nav {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
 }
-nav a{color:white;text-decoration:none;margin-left:22px;font-size:12px}
-.hero{min-height:580px;background:#111;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
-.hero p{letter-spacing:5px;font-size:11px;margin-bottom:25px}
-.hero h1{font-size:clamp(48px,10vw,100px);letter-spacing:5px}
-.hero h2{font-size:14px;font-weight:normal;letter-spacing:4px;margin-top:20px}
-.btn{display:inline-block;margin-top:35px;padding:15px 35px;background:white;color:black;text-decoration:none;font-size:12px;letter-spacing:2px}
-section{padding:75px 7%;text-align:center}
-.heading{font-size:32px;letter-spacing:4px;margin-bottom:15px}
-.sub{color:#777;font-size:13px;margin-bottom:40px}
-.collections{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.collection{height:330px;background:#171717;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.collection h3{font-size:35px;letter-spacing:5px}
-.collection a{color:white;margin-top:20px;font-size:12px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.product{background:#f3f3f3;padding:20px}
-.shirt{height:230px;background:#111;color:white;display:flex;align-items:center;justify-content:center;font-size:24px;letter-spacing:4px}
-.product:nth-child(2) .shirt{background:#fff;color:#111;border:1px solid #ddd}
-.product:nth-child(3) .shirt{background:#aaa;color:#111}
-.product h3{font-size:14px;margin-top:18px}
-.product p{font-size:12px;color:#777;margin-top:8px}
-.about{background:#111;color:white}
-.about p{max-width:600px;margin:20px auto;line-height:1.8;color:#ccc;font-size:14px}
-.contact{background:#f5f5f5}
-footer{background:#080808;color:#aaa;text-align:center;padding:30px;font-size:11px;letter-spacing:2px}
-@media(max-width:650px){
-header{flex-direction:column;gap:18px}
-nav a{margin:0 7px;font-size:10px}
-.collections,.products{grid-template-columns:1fr}
-.hero{min-height:480px}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+nav a:hover { color:var(--accent); }
+
+.theme-area {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:white;
+  font-size:10px;
+}
+
+#themeSelect {
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,.5);
+  padding:9px;
+  cursor:pointer;
+  border-radius:3px;
+}
+
+#themeSelect option {
+  background:#173D32;
+  color:white;
+}
+
+.hero {
+  min-height:590px;
+  background:
+    radial-gradient(ellipse at 80% 30%,rgba(232,117,50,.18),transparent 35%),
+    linear-gradient(120deg,#102C25,#173D32 55%,#0B211B);
+  color:#F5EEDC;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  padding:65px 9%;
+  gap:35px;
+  overflow:hidden;
+}
+
+.hero-content { text-align:left; }
+
+.hero-label {
+  letter-spacing:5px;
+  font-size:11px;
+  color:#EFA477;
+  margin-bottom:28px;
+}
+
+.hero h1 {
+  font-size:clamp(55px,9vw,110px);
+  line-height:.95;
+  letter-spacing:4px;
+  font-weight:900;
+}
+
+.hero h2 {
+  font-size:15px;
+  font-weight:normal;
+  letter-spacing:5px;
+  margin-top:25px;
+}
+
+.hero-description {
+  color:#D4DFD7;
+  font-size:13px;
+  line-height:1.8;
+  max-width:420px;
+  margin-top:22px;
+}
+
+.btn {
+  display:inline-block;
+  margin-top:32px;
+  padding:16px 30px;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.1);
+}
+
+.hero-art {
+  min-height:380px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.art-frame {
+  width:85%;
+  height:350px;
+  border:1px solid rgba(245,238,220,.35);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  transform:rotate(3deg);
+  background:linear-gradient(145deg,#294F42,#0B201A);
+}
+
+.art-frame:before {
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px solid rgba(245,238,220,.2);
+}
+
+.art-word {
+  font-size:clamp(25px,4vw,48px);
+  font-weight:900;
+  letter-spacing:9px;
+  color:#F5EEDC;
+  text-align:center;
+}
+
+.art-caption {
+  position:absolute;
+  bottom:25px;
+  right:25px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#EFA477;
+}
+
+.hero-mark {
+  position:absolute;
+  top:15px;
+  right:0;
+  color:#E87532;
+  font-size:65px;
+  font-weight:900;
+}
+
+section {
+  padding:75px 7%;
+  text-align:center;
+}
+
+.heading {
+  font-size:32px;
+  letter-spacing:4px;
+  margin-bottom:15px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:40px;
+}
+
+.collections {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.collection {
+  min-height:310px;
+  background:var(--primary);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+.collection:hover { transform:translateY(-5px); }
+
+.collection h3 {
+  font-size:35px;
+  letter-spacing:5px;
+}
+
+.collection a {
+  color:white;
+  margin-top:20px;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.product {
+  background:var(--surface);
+  padding:20px;
+  border:1px solid var(--border);
+}
+
+.shirt {
+  height:230px;
+  background:#111;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  letter-spacing:4px;
+}
+
+.product:nth-child(2) .shirt {
+  background:#fff;
+  color:#111;
+  border:1px solid #ddd;
+}
+
+.product:nth-child(3) .shirt {
+  background:#aaa;
+  color:#111;
+}
+
+.product h3 {
+  font-size:13px;
+  margin-top:18px;
+}
+
+.product p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.om-collection {
+  padding:75px 7%;
+  background:var(--surface);
+  color:var(--text);
+  text-align:center;
+}
+
+.om-collection h2 {
+  font-size:32px;
+  letter-spacing:5px;
+  margin-bottom:12px;
+}
+
+.om-sub {
+  color:var(--muted);
+  margin-bottom:35px;
+  font-size:13px;
+}
+
+.om-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.om-card { text-align:left; }
+
+.om-photo {
+  height:280px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:19px;
+  letter-spacing:3px;
+  color:var(--text);
+}
+
+.om-card h3 {
+  font-size:13px;
+  margin-top:15px;
+  letter-spacing:1px;
+}
+
+.om-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:7px;
+}
+
+.om-label {
+  display:inline-block;
+  margin-top:12px;
+  border:1px solid var(--accent);
+  padding:10px 18px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.about {
+  background:var(--primary);
+  color:white;
+}
+
+.about p {
+  max-width:600px;
+  margin:20px auto;
+  line-height:1.8;
+  color:#ddd;
+  font-size:14px;
+}
+
+.contact {
+  background:var(--bg);
+}
+
+footer {
+  background:var(--header);
+  color:#ddd;
+  text-align:center;
+  padding:30px;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+@media(max-width:750px) {
+  header {
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .logo { font-size:36px; }
+
+  nav { justify-content:center; gap:13px; }
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:65px 7%;
+  }
+
+  .hero-content { text-align:center; }
+
+  .hero-description { margin-left:auto;margin-right:auto; }
+
+  .hero-art { min-height:280px; }
+
+  .art-frame { height:250px; }
+
+  .collections,.products { grid-template-columns:1fr; }
+
+  .om-grid { grid-template-columns:1fr 1fr; }
+
+  .om-photo { height:200px; }
+
+  .heading,.om-collection h2 { font-size:25px; }
+}
+
+@media(max-width:400px) {
+  .om-grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">OMALATI</div>
-<nav>
-<a href="#collections">COLLECTIONS</a>
-<a href="#new">NEW ARRIVALS</a>
-<a href="#about">OUR STORY</a>
-<a href="https://wa.me/94712187191">CONTACT</a>
-</nav>
+  <div class="logo">OMALATI</div>
+
+  <nav>
+    <a href="#collections">COLLECTIONS</a>
+    <a href="#new">NEW ARRIVALS</a>
+    <a href="#about">OUR STORY</a>
+    <a href="https://wa.me/94712187191">CONTACT</a>
+  </nav>
+
+  <div class="theme-area">
+    <span>THEME</span>
+    <select id="themeSelect" aria-label="Choose website theme">
+      <option value="green">Forest Green</option>
+      <option value="black">Black & White</option>
+      <option value="beige">Beige & Brown</option>
+      <option value="burgundy">Burgundy</option>
+    </select>
+  </div>
 </header>
 
+<!-- HOME HERO -->
 <div class="hero">
-<p>PREMIUM STREETWEAR</p>
-<h1>OMALATI</h1>
-<h2>BEYOND THE ORDINARY.</h2>
-<a class="btn" href="#collections">DISCOVER COLLECTION</a>
+
+  <div class="hero-content">
+    <p class="hero-label">OMALATI • PREMIUM STREETWEAR</p>
+
+    <h1>DEFINE<br>YOUR STYLE.</h1>
+
+    <h2>BEYOND THE ORDINARY.</h2>
+
+    <p class="hero-description">
+      More than clothing. A statement of individuality,
+      confidence and modern streetwear.
+    </p>
+
+    <a class="btn" href="#collections">DISCOVER COLLECTION</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="hero-mark">O.</div>
+    <div class="art-frame">
+      <div class="art-word">OMALATI</div>
+      <div class="art-caption">MORE THAN FASHION</div>
+    </div>
+  </div>
+
 </div>
 
+<!-- COLLECTIONS -->
 <section id="collections">
-<h2 class="heading">OUR COLLECTIONS</h2>
-<p class="sub">Minimal style. Maximum identity.</p>
-<div class="collections">
-<div class="collection"><h3>MEN</h3><a href="#new">EXPLORE COLLECTION</a></div>
-<div class="collection"><h3>WOMEN</h3><a href="#new">EXPLORE COLLECTION</a></div>
-</div>
+  <h2 class="heading">OUR COLLECTIONS</h2>
+  <p class="sub">Minimal style. Maximum identity.</p>
+
+  <div class="collections">
+    <div class="collection">
+      <h3>MEN</h3>
+      <a href="#new">EXPLORE COLLECTION</a>
+    </div>
+
+    <div class="collection">
+      <h3>WOMEN</h3>
+      <a href="#new">EXPLORE COLLECTION</a>
+    </div>
+  </div>
 </section>
 
+<!-- NEW ARRIVALS -->
 <section id="new">
-<h2 class="heading">NEW ARRIVALS</h2>
-<p class="sub">Discover the OMALATI essentials.</p>
-<div class="products">
-<div class="product"><div class="shirt">OMALATI</div><h3>BLACK OVERSIZED TEE</h3><p>Price on request</p></div>
-<div class="product"><div class="shirt">OMALATI</div><h3>WHITE OVERSIZED TEE</h3><p>Price on request</p></div>
-<div class="product"><div class="shirt">OMALATI</div><h3>GREY OVERSIZED TEE</h3><p>Price on request</p></div>
-</div>
+  <h2 class="heading">NEW ARRIVALS</h2>
+  <p class="sub">Discover the OMALATI essentials.</p>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="shirt">OMALATI</div>
+      <h3>BLACK OVERSIZED TEE</h3>
+      <p>Price on request</p>
+    </div>
+
+    <div class="product">
+      <div class="shirt">OMALATI</div>
+      <h3>WHITE OVERSIZED TEE</h3>
+      <p>Price on request</p>
+    </div>
+
+    <div class="product">
+      <div class="shirt">OMALATI</div>
+      <h3>GREY OVERSIZED TEE</h3>
+      <p>Price on request</p>
+    </div>
+
+  </div>
 </section>
 
-<section class="about" id="about">
-<h2 class="heading">OUR STORY</h2>
-<p>OMALATI is more than clothing. It is a statement of individuality, confidence and modern streetwear. Designed for those who move beyond the ordinary.</p>
-</section>
-
-<section class="contact" id="contact">
-<h2 class="heading">MAKE IT YOURS.</h2>
-<p class="sub">For orders and enquiries, contact us on WhatsApp.</p>
-<a class="btn" style="background:#111;color:white" href="https://wa.me/94712187191">WHATSAPP US</a>
-</section>
-
-<footer>OMALATI © 2026 | PREMIUM STREETWEAR</footer>
-
-<style>
-/* OMALATI PREMIUM COLLECTION */
-.om-collection {
-  padding: 65px 6%;
-  background: #fff;
-  color: #111;
-  text-align: center;
-}
-.om-collection h2 {
-  font-size: 32px;
-  letter-spacing: 5px;
-  margin-bottom: 12px;
-}
-.om-collection .om-sub {
-  color: #777;
-  margin-bottom: 35px;
-  font-size: 13px;
-}
-.om-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-.om-card { text-align: left; }
-.om-photo {
-  height: 280px;
-  background: #eee;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 19px;
-  letter-spacing: 3px;
-  color: #555;
-}
-.om-card h3 {
-  font-size: 13px;
-  margin-top: 15px;
-  letter-spacing: 1px;
-}
-.om-card p {
-  color: #777;
-  font-size: 12px;
-  margin-top: 7px;
-}
-.om-label {
-  display: inline-block;
-  margin-top: 12px;
-  border: 1px solid #111;
-  padding: 10px 18px;
-  color: #111;
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-@media(max-width:650px) {
-  .om-grid { grid-template-columns: 1fr 1fr; }
-  .om-photo { height: 200px; }
-}
-</style>
-
+<!-- THE COLLECTION -->
 <section class="om-collection">
   <h2>THE COLLECTION</h2>
   <p class="om-sub">MODERN STYLE. TIMELESS IDENTITY.</p>
 
   <div class="om-grid">
+
     <div class="om-card">
       <div class="om-photo">OMALATI</div>
       <h3>BLACK OVERSIZED</h3>
@@ -188,7 +588,74 @@ nav a{margin:0 7px;font-size:10px}
       <p>MADE FOR EVERYDAY STYLE</p>
       <a class="om-label" href="#contact">ORDER NOW</a>
     </div>
+
   </div>
 </section>
+
+<!-- OUR STORY -->
+<section class="about" id="about">
+  <h2 class="heading">OUR STORY</h2>
+
+  <p>
+    OMALATI is more than clothing. It is a statement
+    of individuality, confidence and modern streetwear.
+    Designed for those who move beyond the ordinary.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="heading">MAKE IT YOURS.</h2>
+
+  <p class="sub">
+    For orders and enquiries, contact us on WhatsApp.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/94712187191">
+     WHATSAPP US
+  </a>
+</section>
+
+<footer>
+  OMALATI © 2026 | PREMIUM STREETWEAR
+</footer>
+
+<script>
+const themeSelect = document.getElementById("themeSelect");
+
+function setTheme(theme) {
+  const allowed = ["green","black","beige","burgundy"];
+
+  if (!allowed.includes(theme)) {
+    theme = "green";
+  }
+
+  if (theme === "green") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme",theme);
+  }
+
+  themeSelect.value = theme;
+
+  try {
+    localStorage.setItem("omalati-theme",theme);
+  } catch(e) {}
+}
+
+let savedTheme = "green";
+
+try {
+  savedTheme = localStorage.getItem("omalati-theme") || "green";
+} catch(e) {}
+
+setTheme(savedTheme);
+
+themeSelect.addEventListener("change",function() {
+  setTheme(this.value);
+});
+</script>
+
 </body>
 </html>
