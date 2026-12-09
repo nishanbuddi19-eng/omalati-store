@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMALATI | Premium Streetwear</title>
+<meta name="description" content="OMALATI Premium Streetwear. Modern style. Timeless identity.">
 
 <style>
 :root {
@@ -300,30 +301,26 @@ section {
 
 .product {
   background:var(--surface);
-  padding:20px;
+  padding:15px;
   border:1px solid var(--border);
 }
 
 .shirt {
-  height:230px;
-  background:#111;
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:24px;
-  letter-spacing:4px;
+  height:280px;
+  overflow:hidden;
+  background:var(--bg);
 }
 
-.product:nth-child(2) .shirt {
-  background:#fff;
-  color:#111;
-  border:1px solid #ddd;
+.shirt img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s;
 }
 
-.product:nth-child(3) .shirt {
-  background:#aaa;
-  color:#111;
+.product:hover .shirt img {
+  transform:scale(1.04);
 }
 
 .product h3 {
@@ -362,18 +359,31 @@ section {
   gap:18px;
 }
 
-.om-card { text-align:left; }
-
-.om-photo {
-  height:280px;
+.om-card {
+  text-align:left;
   background:var(--bg);
   border:1px solid var(--border);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:19px;
-  letter-spacing:3px;
-  color:var(--text);
+  padding:10px;
+  overflow:hidden;
+}
+
+.om-photo {
+  display:block;
+  height:280px;
+  background:var(--bg);
+  overflow:hidden;
+}
+
+.om-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s ease;
+}
+
+.om-photo:hover img {
+  transform:scale(1.05);
 }
 
 .om-card h3 {
@@ -443,7 +453,10 @@ footer {
 
   .hero-content { text-align:center; }
 
-  .hero-description { margin-left:auto;margin-right:auto; }
+  .hero-description {
+    margin-left:auto;
+    margin-right:auto;
+  }
 
   .hero-art { min-height:280px; }
 
@@ -473,7 +486,7 @@ footer {
     <a href="#collections">COLLECTIONS</a>
     <a href="#new">NEW ARRIVALS</a>
     <a href="#about">OUR STORY</a>
-    <a href="https://wa.me/94712187191">CONTACT</a>
+    <a href="#contact">CONTACT</a>
   </nav>
 
   <div class="theme-area">
@@ -489,19 +502,14 @@ footer {
 
 <!-- HOME HERO -->
 <div class="hero">
-
   <div class="hero-content">
     <p class="hero-label">OMALATI • PREMIUM STREETWEAR</p>
-
     <h1>DEFINE<br>YOUR STYLE.</h1>
-
     <h2>BEYOND THE ORDINARY.</h2>
-
     <p class="hero-description">
       More than clothing. A statement of individuality,
       confidence and modern streetwear.
     </p>
-
     <a class="btn" href="#collections">DISCOVER COLLECTION</a>
   </div>
 
@@ -512,7 +520,6 @@ footer {
       <div class="art-caption">MORE THAN FASHION</div>
     </div>
   </div>
-
 </div>
 
 <!-- COLLECTIONS -->
@@ -539,25 +546,29 @@ footer {
   <p class="sub">Discover the OMALATI essentials.</p>
 
   <div class="products">
-
     <div class="product">
-      <div class="shirt">OMALATI</div>
+      <a class="shirt" href="./Applying_graphic_to_t-shirt_a05b6096_2K.png" target="_blank">
+        <img src="./Applying_graphic_to_t-shirt_a05b6096_2K.png" alt="Black oversized T-shirt">
+      </a>
       <h3>BLACK OVERSIZED TEE</h3>
       <p>Price on request</p>
     </div>
 
     <div class="product">
-      <div class="shirt">OMALATI</div>
+      <a class="shirt" href="./Printing_graphic_design_on_t-shirt_0882d6a7_2K.png" target="_blank">
+        <img src="./Printing_graphic_design_on_t-shirt_0882d6a7_2K.png" alt="White oversized T-shirt">
+      </a>
       <h3>WHITE OVERSIZED TEE</h3>
       <p>Price on request</p>
     </div>
 
     <div class="product">
-      <div class="shirt">OMALATI</div>
-      <h3>GREY OVERSIZED TEE</h3>
+      <a class="shirt" href="./unnamed%20%2810%29.jpg" target="_blank">
+        <img src="./unnamed%20%2810%29.jpg" alt="OMALATI streetwear T-shirt">
+      </a>
+      <h3>ESSENTIAL OVERSIZED TEE</h3>
       <p>Price on request</p>
     </div>
-
   </div>
 </section>
 
@@ -569,24 +580,174 @@ footer {
   <div class="om-grid">
 
     <div class="om-card">
-      <div class="om-photo">OMALATI</div>
+      <a class="om-photo" href="./Applying_graphic_to_t-shirt_a05b6096_2K.png" target="_blank">
+        <img src="./Applying_graphic_to_t-shirt_a05b6096_2K.png" alt="OMALATI Collection">
+      </a>
       <h3>BLACK OVERSIZED</h3>
       <p>PREMIUM STREETWEAR</p>
-      <a class="om-label" href="#contact">ORDER NOW</a>
+      <a class="om-label" href="https://wa.me/94712187191?text=Hello%20OMALATI%2C%20I%20am%20interested%20in%20the%20Black%20Oversized%20Tee.">ORDER NOW</a>
     </div>
 
     <div class="om-card">
-      <div class="om-photo">OMALATI</div>
+      <a class="om-photo" href="./Printing_graphic_design_on_t-shirt_0882d6a7_2K.png" target="_blank">
+        <img src="./Printing_graphic_design_on_t-shirt_0882d6a7_2K.png" alt="OMALATI T-shirt Design">
+      </a>
       <h3>WHITE OVERSIZED</h3>
       <p>PREMIUM STREETWEAR</p>
-      <a class="om-label" href="#contact">ORDER NOW</a>
+      <a class="om-label" href="https://wa.me/94712187191?text=Hello%20OMALATI%2C%20I%20am%20interested%20in%20the%20White%20Oversized%20Tee.">ORDER NOW</a>
     </div>
 
     <div class="om-card">
-      <div class="om-photo">OMALATI</div>
+      <a class="om-photo" href="./unnamed%20%2810%29.jpg" target="_blank">
+        <img src="./unnamed%20%2810%29.jpg" alt="OMALATI Essential Collection">
+      </a>
       <h3>ESSENTIAL COLLECTION</h3>
       <p>MADE FOR EVERYDAY STYLE</p>
-      <a class="om-label" href="#contact">ORDER NOW</a>
+      <a class="om-label" href="https://wa.me/94712187191?text=Hello%20OMALATI%2C%20I%20am%20interested%20in%20your%20Essential%20Collection.">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2815%29.jpg" target="_blank">
+        <img src="./unnamed%20%2815%29.jpg" alt="OMALATI Streetwear">
+      </a>
+      <h3>STREETWEAR STYLE</h3>
+      <p>MODERN EVERYDAY LOOK</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2818%29.jpg" target="_blank">
+        <img src="./unnamed%20%2818%29.jpg" alt="OMALATI Fashion">
+      </a>
+      <h3>MODERN ESSENTIALS</h3>
+      <p>PREMIUM STREETWEAR</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2819%29.jpg" target="_blank">
+        <img src="./unnamed%20%2819%29.jpg" alt="OMALATI Collection">
+      </a>
+      <h3>DAILY COLLECTION</h3>
+      <p>MADE FOR YOUR STYLE</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2821%29.jpg" target="_blank">
+        <img src="./unnamed%20%2821%29.jpg" alt="OMALATI Streetwear">
+      </a>
+      <h3>OVERSIZED EDITION</h3>
+      <p>PREMIUM STREETWEAR</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2822%29.jpg" target="_blank">
+        <img src="./unnamed%20%2822%29.jpg" alt="OMALATI Fashion">
+      </a>
+      <h3>URBAN COLLECTION</h3>
+      <p>MODERN STYLE</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2823%29.jpg" target="_blank">
+        <img src="./unnamed%20%2823%29.jpg" alt="OMALATI T-shirt">
+      </a>
+      <h3>CLASSIC STREETWEAR</h3>
+      <p>TIMELESS IDENTITY</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2824%29.jpg" target="_blank">
+        <img src="./unnamed%20%2824%29.jpg" alt="OMALATI Fashion">
+      </a>
+      <h3>NEW STYLE</h3>
+      <p>PREMIUM QUALITY</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2825%29.jpg" target="_blank">
+        <img src="./unnamed%20%2825%29.jpg" alt="OMALATI Collection">
+      </a>
+      <h3>URBAN ESSENTIALS</h3>
+      <p>MADE FOR EVERYDAY STYLE</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%286%29.jpg" target="_blank">
+        <img src="./unnamed%20%286%29.jpg" alt="OMALATI Streetwear">
+      </a>
+      <h3>OVERSIZED STYLE</h3>
+      <p>PREMIUM STREETWEAR</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2880%29.jpg" target="_blank">
+        <img src="./unnamed%20%2880%29.jpg" alt="OMALATI Fashion">
+      </a>
+      <h3>FASHION EDITION</h3>
+      <p>MODERN IDENTITY</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2885%29.jpg" target="_blank">
+        <img src="./unnamed%20%2885%29.jpg" alt="OMALATI T-shirt">
+      </a>
+      <h3>ESSENTIAL STYLE</h3>
+      <p>PREMIUM STREETWEAR</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2888%29.jpg" target="_blank">
+        <img src="./unnamed%20%2888%29.jpg" alt="OMALATI Collection">
+      </a>
+      <h3>MODERN STREETWEAR</h3>
+      <p>TIMELESS IDENTITY</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2891%29.jpg" target="_blank">
+        <img src="./unnamed%20%2891%29.jpg" alt="OMALATI Fashion">
+      </a>
+      <h3>URBAN STYLE</h3>
+      <p>MADE FOR YOUR STYLE</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20%2898%29.jpg" target="_blank">
+        <img src="./unnamed%20%2898%29.jpg" alt="OMALATI Streetwear">
+      </a>
+      <h3>PREMIUM EDITION</h3>
+      <p>MODERN STREETWEAR</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20-%202026-12-05T081638.780.jpg" target="_blank">
+        <img src="./unnamed%20-%202026-12-05T081638.780.jpg" alt="OMALATI Design">
+      </a>
+      <h3>LIMITED STYLE</h3>
+      <p>PREMIUM STREETWEAR</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
+    </div>
+
+    <div class="om-card">
+      <a class="om-photo" href="./unnamed%20-%202026-12-05T150409.399.jpg" target="_blank">
+        <img src="./unnamed%20-%202026-12-05T150409.399.jpg" alt="OMALATI Design">
+      </a>
+      <h3>NEW COLLECTION</h3>
+      <p>TIMELESS IDENTITY</p>
+      <a class="om-label" href="https://wa.me/94712187191">ORDER NOW</a>
     </div>
 
   </div>
@@ -595,7 +756,6 @@ footer {
 <!-- OUR STORY -->
 <section class="about" id="about">
   <h2 class="heading">OUR STORY</h2>
-
   <p>
     OMALATI is more than clothing. It is a statement
     of individuality, confidence and modern streetwear.
@@ -606,14 +766,11 @@ footer {
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <h2 class="heading">MAKE IT YOURS.</h2>
-
   <p class="sub">
     For orders and enquiries, contact us on WhatsApp.
   </p>
-
-  <a class="btn"
-     href="https://wa.me/94712187191">
-     WHATSAPP US
+  <a class="btn" href="https://wa.me/94712187191">
+    WHATSAPP US
   </a>
 </section>
 
