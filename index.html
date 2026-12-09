@@ -504,29 +504,47 @@ section {
 }
 
 .social-links a {
-  width:44px;
-  height:44px;
+  width:46px;
+  height:46px;
   display:flex;
   justify-content:center;
   align-items:center;
-  color:#ffffff;
-  border:1px solid rgba(255,255,255,.4);
+  background:#ffffff;
+  border:1px solid rgba(255,255,255,.3);
   border-radius:50%;
   text-decoration:none;
-  transition:.3s ease;
+  transition:transform .3s ease, box-shadow .3s ease;
 }
 
+/* FACEBOOK BRAND BLUE */
+.social-links a:nth-child(1) {
+  color:#1877F2;
+}
+
+/* TIKTOK BLACK */
+.social-links a:nth-child(2) {
+  color:#000000;
+}
+
+/* HOVER EFFECT */
 .social-links a:hover {
-  color:var(--accent);
-  border-color:var(--accent);
-  transform:translateY(-4px);
+  transform:translateY(-5px) scale(1.08);
+  box-shadow:0 5px 16px rgba(0,0,0,.25);
 }
 
+/* ICON SIZE */
 .social-links svg {
-  width:20px;
-  height:20px;
+  width:24px;
+  height:24px;
   fill:currentColor;
   display:block;
+}
+
+/* TIKTOK CYAN + PINK EFFECT */
+.social-links a:nth-child(2) svg {
+  filter:
+    drop-shadow(-2px 0 #25F4EE)
+    drop-shadow(2px 0 #FE2C55);
 }
 
 .social-links a:focus-visible,
